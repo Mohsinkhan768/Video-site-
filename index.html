@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ویڈیو ساز: لکھیں، ویڈیو بنائیں</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F7F9;--ink:#1B2430;--mut:#5B6675;--line:#D9DEE5;--card:#fff;--acc:#0F7B6C;--acc-ink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#10161E;--ink:#EDF1F5;--mut:#9AA6B5;--line:#2A3441;--card:#17202B;--acc:#3CC4AE;--acc-ink:#10161E}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic",Tahoma,serif;line-height:2;font-size:18px}
+main{max-width:640px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:34px;line-height:1.6;margin:8px 0 4px}
+p{margin:0 0 16px;color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:20px}
+textarea{width:100%;min-height:130px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;resize:vertical}
+textarea:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{font:inherit;font-weight:700;background:var(--acc);color:var(--acc-ink);border:0;border-radius:10px;padding:12px 24px;cursor:pointer;margin-top:12px;width:100%}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:16px;color:var(--mut)}
+#msg{margin-top:14px;color:var(--ink);min-height:2em}
+h2{font-size:22px;margin:0 0 8px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plans div{border:1px solid var(--line);border-radius:10px;padding:14px}
+.plans b{display:block}
+@media (max-width:480px){.plans{grid-template-columns:1fr}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>جو سوچیں، لکھیں۔ ویڈیو بن جائے گی۔</h1>
+  <p>نیچے لکھیں کہ آپ کو کیسی ویڈیو چاہیے۔ مثال: "ایک بچہ باغ میں تتلی کے پیچھے بھاگ رہا ہے۔"</p>
+
+  <div class="box">
+    <div class="row"><span>آپ کے مفت کریڈٹ</span><strong id="credits">2</strong></div>
+    <label for="prompt" class="row" style="margin:12px 0 6px">ویڈیو کا خیال</label>
+    <textarea id="prompt" placeholder="یہاں لکھیں..."></textarea>
+    <button id="go" type="button">ویڈیو بنائیں</button>
+    <div id="msg" role="status"></div>
+  </div>
+
+  <div class="box">
+    <h2>پلان</h2>
+    <div class="plans">
+      <div><b>مفت</b>نئے صارف کو 2 کریڈٹ</div>
+      <div><b>پیڈ</b>مزید کریڈٹ خریدیں (قیمت جلد)</div>
+    </div>
+  </div>
+</main>
+<script>
+var credits = 2;
+try { var s = localStorage.getItem("credits"); if (s !== null) credits = parseInt(s, 10); } catch (e) {}
+var el = document.getElementById("credits");
+el.textContent = credits;
+document.getElementById("go").addEventListener("click", function () {
+  var t = document.getElementById("prompt").value.trim();
+  var m = document.getElementById("msg");
+  if (!t) { m.textContent = "پہلے ویڈیو کا خیال لکھیں۔"; return; }
+  if (credits <= 0) { m.textContent = "آپ کے کریڈٹ ختم ہو گئے۔ مزید ویڈیو کے لیے پلان خریدیں۔"; return; }
+  m.textContent = "ویڈیو بنانے کی سروس ابھی جڑی نہیں۔ جلد شروع ہوگی۔ آپ کا کریڈٹ خرچ نہیں ہوا۔";
+});
+</script>
+</body>
+</html>
